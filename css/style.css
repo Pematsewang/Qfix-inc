@@ -3,8 +3,13 @@
     background-color: #fcfcfc;
 }
 
+/* Top Bar of website */ 
+
 .index-container {
-display: flex;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    height: 130px;
 }
 
 .logo {
@@ -24,6 +29,7 @@ display: flex;
     width: 300px;
     color: black;
     background-color: white;
+    
 }
 
 .options {  
@@ -31,21 +37,14 @@ display: flex;
     display: flex;
     
     justify-content: space-between;
-    height: 270px;
     width: 300px;
     
 }
 
-.title {
-    color: #0a0a0a;
-    
-}
-.title-content {
-    /*margin-left: 280px; */
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
+/* Home page */
 
+.title-content {
+    height: calc(100vh - 130px);  /* full screen height - navbar height */
     display: flex;
     flex-direction: row;
     justify-content: space-between;
@@ -56,26 +55,33 @@ display: flex;
     
 
 }
+
+.title {
+    color: #0a0a0a;
+    width: 50%;
+    
+}
+
 .title h1{
     margin:0;
     font-size: 106px;
 }
 
+
 .hero-image {
-    width: 350px;
-    height: auto;
+    object-fit: cover;
+    height: 100%;
+    width: 50%;
     
 }
 
 .hero-title {
     align-self: flex-start;
     padding-left: 45px;
+    
 }
 
-.solution-title {
-align-self: flex-start;
-padding-left: 10px;
-}
+/* home ends here */
 
 .title h3 {
     font-size: 25px;
