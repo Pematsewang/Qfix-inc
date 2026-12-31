@@ -1,180 +1,286 @@
+/* Loads both fonts. This line must stay at the very top. */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap");
 
-.index{
-    background-color: #fcfcfc;
+/* ---------- Basics ---------- */
+
+* {
+    box-sizing: border-box;
 }
 
-/* Top Bar of website */ 
+body {
+    margin: 0;
+    background-color: white;
+    color: #052812;
+    font-family: "Inter", sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+}
 
+h1,
+h4 {
+    margin: 0;
+    font-family: "Fraunces", serif;
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+/* ---------- Top Bar of website ---------- */
+
+/* The max(...) padding keeps everything centered, 1152px wide at most */
 .index-container {
-    width: 100%;
     display: flex;
     justify-content: space-between;
-    height: 130px;
+    align-items: center;
+    padding: 12px max(24px, calc((100% - 1152px) / 2));
+    border-bottom: 1px solid #dce6d8;
 }
 
 .logo {
-    width: 150px;
-    height: 130px;
-    margin-right: 400px;
-
+    height: 96px;
 }
+
 .right-side {
     display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-
+    flex-direction: row-reverse;   /* links first, phone button last */
+    align-items: center;
+    gap: 36px;
 }
 
-.phone{
-    width: 300px;
-    color: black;
-    background-color: white;
-    
-}
-
-.options {  
-    margin-left: auto;
+.options {
     display: flex;
-    
-    justify-content: space-between;
-    width: 300px;
-    
+    gap: 36px;
 }
 
-/* Home page */
+.options a {
+    color: #052812;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.options a:hover {
+    color: #17753a;
+}
+
+/* ---------- All buttons ---------- */
+
+.phone,
+.button,
+.button2,
+.contact button {
+    padding: 13px 28px;
+    border: none;
+    border-radius: 8px;
+    background-color: #17753a;
+    color: white;
+    font-family: "Inter", sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.phone:hover,
+.button:hover,
+.button2:hover,
+.contact button:hover {
+    background-color: #052812;
+}
+
+/* ---------- Home page ---------- */
 
 .title-content {
-    height: calc(100vh - 130px);  /* full screen height - navbar height */
     display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: flex-start;
-
-    font-family: "Fraunces", serif;
-    font-weight: 100;
-    
-
+    align-items: center;
+    gap: 64px;
+    padding: 64px max(24px, calc((100% - 1152px) / 2)) 88px;
 }
 
-.title {
-    color: #0a0a0a;
-    width: 50%;
-    
-}
-
-.title h1{
-    margin:0;
-    font-size: 106px;
-}
-
-
+.title,
 .hero-image {
-    object-fit: cover;
-    height: 100%;
-    width: 50%;
-    
+    flex: 1;
+    min-width: 0;
 }
 
 .hero-title {
-    align-self: flex-start;
-    padding-left: 45px;
-    
+    font-size: 74px;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
 }
 
-/* home ends here */
-
-.title h3 {
-    font-size: 25px;
-    font-weight: 300;
-    padding-left: 130px;
-    margin-top: 50px;
+.title h4 {
+    max-width: 440px;
+    margin: 24px 0 36px;
+    color: #3b5444;
+    font-family: "Inter", sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.55;
 }
 
-.button {
-    align-self: flex-start;
-    margin-left: 120px;
-    font-size: 18px;
-    padding: 10px 45px;
+.hero-image {
+    height: 580px;
+    object-fit: cover;
+    object-position: 50% 15%;
     border-radius: 12px;
-    background-color:green;
-    color: white;
 }
 
-
+/* ---------- About ---------- */
 
 .about {
-    background-color: #D4E9CF; 
+    background-color: #e6f1e2;
 }
 
-
+/* Title on the left, text on the right */
 .home {
-max-width: 800px;
-margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    column-gap: 64px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 88px 24px;
 }
 
 .home-title {
-    text-align: center;
-    font-size: 86px;
-    font-family: "Fraunces", serif;
-    margin-bottom: .1em;
-    color: #052812;
+    grid-row: 1 / 4;
+    font-size: 46px;
 }
+
+.expertise,
+.about-me,
+.button2 {
+    grid-column: 2;
+}
+
 .expertise {
-    text-align: center;
-    font-size: 25px;
-    font-family: 'Inter', sans-serif; 
-    color: #052812;
-    
+    margin: 8px 0 0;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.5;
 }
 
 .about-me {
-    font-family: 'Inter', sans-serif; 
-    font: 30px;
-    color: #052812;
-    line-height: 25px;
-
+    margin: 16px 0 28px;
+    color: #3b5444;
 }
 
 .button2 {
-border-radius: 12px;
- background-color: green;
- color: white;
- margin-left: 320px;
- font-size: 19px;
- padding: 10px 45px;
- margin-top: 20px;
+    justify-self: start;
 }
 
+/* ---------- Services ---------- */
 
+#services,
 .services {
-    background-color: #D4E9CF;
+    padding: 88px max(24px, calc((100% - 1152px) / 2));
+    background-color: #e6f1e2;
 }
 
 .service-title {
-    text-align: center;
-    font-size: 68px;
-    color: #052812;
+    font-size: 46px;
 }
-.support{
-    display: flex;
-    color: #052812;
 
+.support {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 40px;
+}
+
+/* The three white cards */
+.assement,
+.repair,
+.maintain {
+    padding: 32px;
+    border-radius: 12px;
+    background-color: white;
 }
 
 .support h4 {
-    font-size: 37px;
-    font-family: "Fraunces", serif;
+    font-size: 27px;
 }
 
-
-
-
-.repair {
-    text-align: center;
+.support p {
+    margin: 12px 0 0;
+    color: #3b5444;
+    text-wrap: pretty;
 }
 
+/* ---------- Contact ---------- */
 
+/* Title on the left, form on the right */
+#Contact {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    grid-template-rows: auto 1fr;
+    column-gap: 64px;
+    padding: 88px max(24px, calc((100% - 1152px) / 2));
+    background-color: #052812;
+    color: white;
+}
+
+#Contact h1 {
+    font-size: 46px;
+}
+
+#Contact h3 {
+    margin: 16px 0 0;
+    color: #d4e9cf;
+    font-size: 19px;
+    font-weight: 400;
+}
+
+#Contact .contact {
+    grid-column: 2;
+    grid-row: 1 / 3;
+}
 
 .contact {
-    text-align: center;
+    display: flex;
+    flex-direction: column;
+    padding: 36px;
+    border-radius: 12px;
+    background-color: white;
+    color: #052812;
+}
+
+/* Hides the <br> tags so the spacing below controls the gaps */
+.contact br {
+    display: none;
+}
+
+.contact label {
+    margin-bottom: 6px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.contact input {
+    width: 100%;
+    height: 48px;
+    margin-bottom: 18px;
+    padding: 0 14px;
+    border: 1px solid #7c9183;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.contact button {
+    align-self: flex-start;
+}
+
+/* ---------- Bottom of the page ---------- */
+
+.index > h1 {
+    padding: 32px max(24px, calc((100% - 1152px) / 2)) 0;
+    font-size: 26px;
+}
+
+.index > h6 {
+    margin: 0;
+    padding: 6px max(24px, calc((100% - 1152px) / 2)) 32px;
+    color: #3b5444;
+    font-size: 15px;
+    font-weight: 400;
 }
