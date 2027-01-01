@@ -68,6 +68,7 @@ h4 {
     display: inline-block;
     text-decoration: none;
 }
+.phone,
 .button,
 .button2,
 .contact button {
@@ -82,7 +83,7 @@ h4 {
     cursor: pointer;
 }
 
-
+.phone:hover,
 .button:hover,
 .button2:hover,
 .contact button:hover {
